@@ -2,7 +2,6 @@ using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.EntityFrameworkCore;
 using TravelAgency.App.Server.Auth;
@@ -47,6 +46,9 @@ public static class ServerHost
             foreach (var c in ApiJson.Options.Converters) o.SerializerOptions.Converters.Add(c);
         });
 
+        // Bad input (malformed JSON, wrong types) throws, so the error middleware below can return { "error": ... }.
+        builder.Services.Configure<RouteHandlerOptions>(o => o.ThrowOnBadRequest = true);
+
         // SQLite today; switching to MySQL later = change this line + connection string only.
         builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlite($"Data Source={DatabasePath}"));
 
@@ -69,6 +71,12 @@ public static class ServerHost
             {
                 ctx.Response.StatusCode = ex.StatusCode;
                 await ctx.Response.WriteAsJsonAsync(new { error = ex.Message });
+            }
+            catch (BadHttpRequestException)
+            {
+                // Malformed JSON, missing body, wrong value type in the URL...
+                ctx.Response.StatusCode = 400;
+                await ctx.Response.WriteAsJsonAsync(new { error = "Invalid request data." });
             }
             catch (Exception)
             {

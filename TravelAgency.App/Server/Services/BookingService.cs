@@ -13,9 +13,6 @@ namespace TravelAgency.App.Server.Services;
 /// </summary>
 public class BookingService
 {
-    // One booking change at a time: protects the places counter from overbooking.
-    private static readonly SemaphoreSlim Gate = new(1, 1);
-
     private readonly AppDbContext _db;
     private readonly NumberingService _numbering;
     private readonly AuthService _auth;
@@ -59,7 +56,7 @@ public class BookingService
         if (caller.ClientId is not int clientId) throw ServiceException.Forbidden();
         var offer = await GetBookableOfferAsync(req.OfferId, req.NbPeople);
 
-        await Gate.WaitAsync();
+        await BookingLock.Gate.WaitAsync();
         try
         {
             var booking = new Booking
@@ -77,7 +74,7 @@ public class BookingService
             await _db.SaveChangesAsync();
             return ToDto(await LoadAsync(booking.Id));
         }
-        finally { Gate.Release(); }
+        finally { BookingLock.Gate.Release(); }
     }
 
     /// <summary>Agency books for a client (existing, or created on the spot). Starts directly Confirmed.</summary>
@@ -85,10 +82,10 @@ public class BookingService
     {
         if (req.NbPeople < 1) throw new ServiceException("Number of people must be at least 1.");
 
-        await Gate.WaitAsync();
-        await using var tx = await _db.Database.BeginTransactionAsync();
+        await BookingLock.Gate.WaitAsync();
         try
         {
+            await using var tx = await _db.Database.BeginTransactionAsync();
             var offer = await GetBookableOfferAsync(req.OfferId, req.NbPeople);
 
             int clientId;
@@ -127,16 +124,16 @@ public class BookingService
             await tx.CommitAsync();
             return ToDto(await LoadAsync(booking.Id));
         }
-        finally { Gate.Release(); }
+        finally { BookingLock.Gate.Release(); }
     }
 
     /// <summary>Pending -> Confirmed: re-checks places, takes them, generates the invoice.</summary>
     public async Task<BookingDto> ConfirmAsync(int id)
     {
-        await Gate.WaitAsync();
-        await using var tx = await _db.Database.BeginTransactionAsync();
+        await BookingLock.Gate.WaitAsync();
         try
         {
+            await using var tx = await _db.Database.BeginTransactionAsync();
             var booking = await LoadAsync(id);
             if (booking.Status != BookingStatus.Pending)
                 throw new ServiceException($"Only a Pending booking can be confirmed (this one is {booking.Status}).", 409);
@@ -154,13 +151,13 @@ public class BookingService
             await tx.CommitAsync();
             return ToDto(booking);
         }
-        finally { Gate.Release(); }
+        finally { BookingLock.Gate.Release(); }
     }
 
     /// <summary>Cancels a Pending or Confirmed booking. Refunds are handled outside the app; records are kept.</summary>
     public async Task<BookingDto> CancelAsync(int id)
     {
-        await Gate.WaitAsync();
+        await BookingLock.Gate.WaitAsync();
         try
         {
             var booking = await LoadAsync(id);
@@ -175,7 +172,7 @@ public class BookingService
             await _db.SaveChangesAsync();
             return ToDto(booking);
         }
-        finally { Gate.Release(); }
+        finally { BookingLock.Gate.Release(); }
     }
 
     // ---------- helpers ----------

@@ -9,8 +9,6 @@ namespace TravelAgency.App.Server.Services;
 
 public class PaymentService
 {
-    private static readonly SemaphoreSlim Gate = new(1, 1);
-
     private readonly AppDbContext _db;
     private readonly BookingService _bookings;
     private readonly DocumentService _documents;
@@ -37,10 +35,11 @@ public class PaymentService
     {
         if (req.Amount <= 0) throw new ServiceException("The amount must be greater than zero.");
 
-        await Gate.WaitAsync();
-        await using var tx = await _db.Database.BeginTransactionAsync();
+        // Same lock as BookingService: a payment and a cancel on the same booking cannot overlap.
+        await BookingLock.Gate.WaitAsync();
         try
         {
+            await using var tx = await _db.Database.BeginTransactionAsync();
             var booking = await _db.Bookings.Include(b => b.Payments).FirstOrDefaultAsync(b => b.Id == req.BookingId)
                           ?? throw ServiceException.NotFound("Booking");
 
@@ -65,7 +64,7 @@ public class PaymentService
             payment.Booking = booking;
             return ToDto(payment);
         }
-        finally { Gate.Release(); }
+        finally { BookingLock.Gate.Release(); }
     }
 
     private static PaymentDto ToDto(Payment p)
