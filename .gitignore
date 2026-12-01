@@ -1,0 +1,17 @@
+## Build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+## Runtime data (database + generated PDFs)
+data/
+*.db
+*.db-shm
+*.db-wal
+*.pdf
+
+## Personal settings / secrets
+appsettings.Local.json
+*.local.json
