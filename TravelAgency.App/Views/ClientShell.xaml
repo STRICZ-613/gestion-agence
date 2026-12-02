@@ -1,0 +1,70 @@
+<Window x:Class="TravelAgency.App.Views.ClientShell"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TravelAgency - Client Portal"
+        Width="1120"
+        Height="720"
+        MinWidth="900"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBackgroundBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Top Navigation Bar -->
+        <Border Grid.Row="0"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource DividerBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="24,0">
+            <DockPanel LastChildFill="False">
+                <TextBlock DockPanel.Dock="Left"
+                           Text="TravelAgency"
+                           FontSize="19"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource PrimaryBrush}"
+                           VerticalAlignment="Center"
+                           Margin="0,0,32,0" />
+
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Browse Offers" Tag="Browse Offers" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" />
+                    <Button Content="My Bookings" Tag="My Bookings" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" />
+                    <Button Content="Inbox &amp; Documents" Tag="Inbox &amp; Documents" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" />
+                </StackPanel>
+
+                <Button DockPanel.Dock="Right"
+                        Content="Sign Out"
+                        Click="SignOut_Click"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Row="1" Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="HeaderTitle"
+                       Grid.Row="0"
+                       Text="Browse Offers"
+                       Style="{StaticResource PageTitleStyle}"
+                       Margin="0,0,0,16" />
+
+            <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+                <ContentControl x:Name="MainContent">
+                    <TextBlock Text="Available offers will appear here."
+                               Style="{StaticResource MutedTextStyle}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                </ContentControl>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

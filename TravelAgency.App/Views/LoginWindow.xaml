@@ -1,0 +1,103 @@
+<Window x:Class="TravelAgency.App.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TravelAgency - Sign In"
+        Width="440"
+        Height="520"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource AppBackgroundBrush}">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Border Style="{StaticResource CardBorderStyle}" VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="TravelAgency"
+                           Style="{StaticResource PageTitleStyle}"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Sign in to continue"
+                           Style="{StaticResource MutedTextStyle}"
+                           HorizontalAlignment="Center"
+                           Margin="0,4,0,20" />
+
+                <!-- Role Selector -->
+                <TextBlock Text="Sign in as" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,8" />
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <RadioButton Grid.Column="0"
+                                 Content="Client"
+                                 GroupName="RoleGroup"
+                                 IsChecked="{Binding IsClientRole, Mode=OneWay}"
+                                 Checked="ClientRole_Checked"
+                                 Padding="8,6" />
+
+                    <RadioButton Grid.Column="2"
+                                 Content="Agency Staff"
+                                 GroupName="RoleGroup"
+                                 IsChecked="{Binding IsAgencyRole, Mode=OneWay}"
+                                 Checked="AgencyRole_Checked"
+                                 Padding="8,6" />
+                </Grid>
+
+                <!-- Server Address (Client only) -->
+                <StackPanel Visibility="{Binding IsClientRole, Converter={StaticResource BoolToVis}}"
+                            Margin="0,0,0,12">
+                    <TextBlock Text="Agency Server Address" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding ServerAddress, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource InputTextBoxStyle}" />
+                </StackPanel>
+
+                <!-- Username -->
+                <TextBlock Text="Username" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource InputTextBoxStyle}"
+                         Margin="0,0,0,12" />
+
+                <!-- Password -->
+                <TextBlock Text="Password" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                <PasswordBox x:Name="PasswordInput"
+                             PasswordChanged="PasswordInput_PasswordChanged"
+                             Padding="10,7"
+                             FontSize="13"
+                             BorderBrush="{StaticResource BorderBrush}"
+                             BorderThickness="1"
+                             Margin="0,0,0,14" />
+
+                <!-- Error / Status Message -->
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="{StaticResource DangerBrush}"
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Margin="0,0,0,12" />
+
+                <!-- Sign In Button -->
+                <Button Content="Sign In"
+                        Command="{Binding LoginCommand}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Height="38" />
+
+                <!-- Client Registration Link -->
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,16,0,0"
+                            Visibility="{Binding IsClientRole, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="New client? " Style="{StaticResource MutedTextStyle}" />
+                    <TextBlock Text="Create an account"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               FontWeight="SemiBold"
+                               FontSize="12"
+                               Cursor="Hand"
+                               MouseLeftButtonUp="RegisterLink_Click" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,75 @@
+<Window x:Class="TravelAgency.App.Views.AgencyShell"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TravelAgency - Agency Workspace"
+        Width="1200"
+        Height="750"
+        MinWidth="960"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBackgroundBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Sidebar Menu -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBackgroundBrush}" Padding="16">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Margin="0,4,0,24">
+                    <TextBlock Text="TravelAgency"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextInverseBrush}" />
+                    <TextBlock Text="Agency Staff Portal"
+                               FontSize="12"
+                               Foreground="#94A3B8"
+                               Margin="0,2,0,0" />
+                </StackPanel>
+
+                <!-- Bottom Sign Out -->
+                <Button DockPanel.Dock="Bottom"
+                        Content="Sign Out"
+                        Click="SignOut_Click"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="0,12,0,0" />
+
+                <!-- Navigation Items -->
+                <StackPanel>
+                    <Button Content="Dashboard" Tag="Dashboard" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" HorizontalContentAlignment="Left" Margin="0,0,0,8" />
+                    <Button Content="Offers" Tag="Offers" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" HorizontalContentAlignment="Left" Margin="0,0,0,8" />
+                    <Button Content="Clients" Tag="Clients" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" HorizontalContentAlignment="Left" Margin="0,0,0,8" />
+                    <Button Content="Bookings" Tag="Bookings" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" HorizontalContentAlignment="Left" Margin="0,0,0,8" />
+                    <Button Content="Payments" Tag="Payments" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" HorizontalContentAlignment="Left" Margin="0,0,0,8" />
+                    <Button Content="Documents" Tag="Documents" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" HorizontalContentAlignment="Left" Margin="0,0,0,8" />
+                    <Button Content="Messages &amp; Calls" Tag="Messages" Click="NavButton_Click" Style="{StaticResource PrimaryButtonStyle}" HorizontalContentAlignment="Left" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1" Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="HeaderTitle"
+                       Grid.Row="0"
+                       Text="Dashboard"
+                       Style="{StaticResource PageTitleStyle}"
+                       Margin="0,0,0,16" />
+
+            <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+                <ContentControl x:Name="MainContent">
+                    <TextBlock Text="Select a section from the left menu."
+                               Style="{StaticResource MutedTextStyle}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                </ContentControl>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
