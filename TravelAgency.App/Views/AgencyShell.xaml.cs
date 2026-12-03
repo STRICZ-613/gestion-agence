@@ -25,6 +25,10 @@ public partial class AgencyShell : Window
         {
             "Dashboard" => new DashboardView(),
             "Offers" => new OffersView(),
+            "Clients" => new ClientsView(),
+            "Bookings" => new BookingsView(),
+            "Payments" => new PaymentsView(),
+            "Documents" => new DocumentsView(),
             _ => new TextBlock
             {
                 Text = $"{section} view placeholder",

@@ -1,0 +1,45 @@
+<UserControl x:Class="TravelAgency.App.Views.Agency.ClientsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox Grid.Column="0"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     Style="{StaticResource InputTextBoxStyle}"
+                     ToolTip="Search clients by name, phone or email" />
+
+            <Button Grid.Column="2" Content="Edit Client" Command="{Binding EditClientCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+            <Button Grid.Column="4" Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+        </Grid>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding FilteredClients}"
+                  SelectedItem="{Binding SelectedClient}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  Background="{StaticResource SurfaceBrush}"
+                  BorderBrush="{StaticResource BorderBrush}"
+                  RowHeight="36">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="160" />
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="220" />
+                <DataGridTextColumn Header="Passport No." Binding="{Binding PassportNo}" Width="140" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
