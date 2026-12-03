@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using TravelAgency.App.Views.Client;
 
 namespace TravelAgency.App.Views;
 
@@ -8,6 +9,7 @@ public partial class ClientShell : Window
     public ClientShell()
     {
         InitializeComponent();
+        MainContent.Content = new OffersBrowseView();
     }
 
     private void NavButton_Click(object sender, RoutedEventArgs e)
@@ -19,13 +21,18 @@ public partial class ClientShell : Window
 
         HeaderTitle.Text = section;
 
-        // TODO (Phase 2-4): Remplacer le placeholder par OffersBrowseView, MyBookingsView, InboxView
-        MainContent.Content = new TextBlock
+        MainContent.Content = section switch
         {
-            Text = $"{section} view placeholder",
-            Style = (Style)FindResource("MutedTextStyle"),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
+            "Browse Offers" => new OffersBrowseView(),
+            "My Bookings" => new MyBookingsView(),
+            "Inbox & Documents" => new InboxView(),
+            _ => new TextBlock
+            {
+                Text = $"{section} view placeholder",
+                Style = (Style)FindResource("MutedTextStyle"),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            }
         };
     }
 

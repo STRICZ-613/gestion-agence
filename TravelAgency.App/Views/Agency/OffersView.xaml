@@ -1,0 +1,55 @@
+<UserControl x:Class="TravelAgency.App.Views.Agency.OffersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Action & Search Bar -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox Grid.Column="0"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     Style="{StaticResource InputTextBoxStyle}"
+                     ToolTip="Search offers by title or destination" />
+
+            <Button Grid.Column="2" Content="+ Add Offer" Command="{Binding AddOfferCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+            <Button Grid.Column="4" Content="Edit" Command="{Binding EditOfferCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+            <Button Grid.Column="6" Content="Delete" Command="{Binding DeleteOfferCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+            <Button Grid.Column="8" Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+        </Grid>
+
+        <!-- Offers Table -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding FilteredOffers}"
+                  SelectedItem="{Binding SelectedOffer}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  Background="{StaticResource SurfaceBrush}"
+                  BorderBrush="{StaticResource BorderBrush}"
+                  RowHeight="36">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" />
+                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="100" />
+                <DataGridTextColumn Header="Destination" Binding="{Binding Destination}" Width="160" />
+                <DataGridTextColumn Header="Price/Pers." Binding="{Binding PricePerPerson, StringFormat='{}{0:N0} XAF'}" Width="120" />
+                <DataGridTextColumn Header="Places" Binding="{Binding PlacesAvailable}" Width="80" />
+                <DataGridCheckBoxColumn Header="Active" Binding="{Binding IsActive}" Width="70" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

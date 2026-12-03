@@ -1,0 +1,81 @@
+<UserControl x:Class="TravelAgency.App.Views.Agency.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0"
+                Content="Refresh"
+                Command="{Binding RefreshCommand}"
+                Style="{StaticResource SecondaryButtonStyle}"
+                HorizontalAlignment="Right"
+                Margin="0,0,0,16" />
+
+        <!-- KPI Cards -->
+        <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,20">
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Active Offers" Style="{StaticResource MutedTextStyle}" />
+                    <TextBlock Text="{Binding ActiveOffers}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Total Clients" Style="{StaticResource MutedTextStyle}" />
+                    <TextBlock Text="{Binding TotalClients}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Pending Bookings" Style="{StaticResource MutedTextStyle}" />
+                    <TextBlock Text="{Binding PendingBookings}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource WarningBrush}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Total Revenue" Style="{StaticResource MutedTextStyle}" />
+                    <TextBlock Text="{Binding TotalRevenue, StringFormat='{}{0:N0} XAF'}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="Unpaid Balance" Style="{StaticResource MutedTextStyle}" />
+                    <TextBlock Text="{Binding UnpaidBalance, StringFormat='{}{0:N0} XAF'}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource DangerBrush}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Recent Bookings -->
+        <DockPanel Grid.Row="2" LastChildFill="True">
+            <TextBlock DockPanel.Dock="Top"
+                       Text="Recent Bookings"
+                       Style="{StaticResource SectionTitleStyle}"
+                       Margin="0,0,0,10" />
+
+            <DataGrid ItemsSource="{Binding RecentBookings}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      GridLinesVisibility="Horizontal"
+                      Background="{StaticResource SurfaceBrush}"
+                      BorderBrush="{StaticResource BorderBrush}"
+                      RowHeight="36">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Reference" Binding="{Binding Reference}" Width="140" />
+                    <DataGridTextColumn Header="Client" Binding="{Binding ClientName}" Width="180" />
+                    <DataGridTextColumn Header="Offer" Binding="{Binding OfferTitle}" Width="*" />
+                    <DataGridTextColumn Header="People" Binding="{Binding NbPeople}" Width="80" />
+                    <DataGridTextColumn Header="Total (XAF)" Binding="{Binding TotalAmount, StringFormat='{}{0:N0}'}" Width="120" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

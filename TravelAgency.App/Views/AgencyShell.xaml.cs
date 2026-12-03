@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using TravelAgency.App.Views.Agency;
 
 namespace TravelAgency.App.Views;
 
@@ -8,6 +9,7 @@ public partial class AgencyShell : Window
     public AgencyShell()
     {
         InitializeComponent();
+        MainContent.Content = new DashboardView();
     }
 
     private void NavButton_Click(object sender, RoutedEventArgs e)
@@ -19,13 +21,17 @@ public partial class AgencyShell : Window
 
         HeaderTitle.Text = section;
 
-        // TODO (Phase 2-4): Remplacer le placeholder par chaque UserControl (DashboardView, OffersView, etc.)
-        MainContent.Content = new TextBlock
+        MainContent.Content = section switch
         {
-            Text = $"{section} view placeholder",
-            Style = (Style)FindResource("MutedTextStyle"),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
+            "Dashboard" => new DashboardView(),
+            "Offers" => new OffersView(),
+            _ => new TextBlock
+            {
+                Text = $"{section} view placeholder",
+                Style = (Style)FindResource("MutedTextStyle"),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            }
         };
     }
 
